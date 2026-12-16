@@ -1,0 +1,9 @@
+{
+  "name": "PriceFinder AI",
+  "short_name": "PriceFinder",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#10213d",
+  "description": "Pesquisa e comparação de preços internacionais."
+}

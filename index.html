@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10213d">
+<meta name="description" content="PriceFinder AI — pesquisa, compara e encontra oportunidades de preços.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PriceFinder AI</title>
+<style>
+:root{--navy:#10213d;--blue:#1769dc;--green:#16a875;--bg:#f3f6fb;--ink:#14233b;--muted:#68778e;--line:#e1e7f0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#10213d,#174d83);color:white;padding:20px 16px 17px;position:sticky;top:0;z-index:4;box-shadow:0 3px 16px #10213d22}
+.top{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-size:22px;font-weight:850;letter-spacing:-.8px}.logo span{color:#66b2ff}.sub{font-size:11px;color:#c6d9f0}
+.wrap{max-width:900px;margin:auto;padding:16px}.search{display:flex;gap:8px;margin-top:17px}.search input{flex:1;min-width:0;border:0;border-radius:11px;padding:13px;font-size:15px}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}.btn.green{background:var(--green)}.btn.light{background:#eaf2ff;color:#1454a0}.btn.ghost{background:#eef1f6;color:#25344d}.btn:disabled{opacity:.5}
+nav{display:flex;gap:7px;overflow:auto;margin:15px auto 0;max-width:900px;padding:0 16px 2px}nav button{white-space:nowrap;border:1px solid #ffffff30;background:#ffffff12;color:#e7f1ff;border-radius:9px;padding:8px 12px;font-weight:650}nav button.active{background:white;color:#15375f}
+h1{font-size:25px;margin:5px 0}h2{font-size:19px;margin:18px 0 10px}.muted{color:var(--muted)}.tiny{font-size:12px}.hero{background:linear-gradient(130deg,#15365f,#1a6aa5);color:white;border-radius:17px;padding:19px;margin-bottom:16px}.hero p{color:#d7eaff;margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.stat{font-size:21px;font-weight:850}.category{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;font-weight:700;color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.hidden{display:none!important}.field{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink);font:inherit}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}.badge{font-size:11px;border-radius:30px;padding:4px 8px;background:#eaf7f1;color:#08764f;font-weight:700}.warning{background:#fff4df;color:#885400}.product{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}.product .pic{width:64px;height:64px;border-radius:11px;background:#edf3fb;display:grid;place-items:center;font-size:28px}.price{font-size:20px;font-weight:850;color:#087c57}.storelinks{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.storelinks a{font-size:12px;text-decoration:none;background:#edf3fb;color:#164e91;padding:8px 10px;border-radius:8px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}footer{text-align:center;padding:24px 10px;color:var(--muted);font-size:12px}.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#76521a;padding:12px;border-radius:11px;font-size:12px;line-height:1.5}
+section.page{display:none}section.page.active{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:white;color:var(--ink)}.tabs button.active{background:#eaf2ff;border-color:#8db7f3;color:#1454a0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product{grid-template-columns:76px 1fr}.product .pic{width:76px;height:76px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="logo">PriceFinder <span>AI</span></div><div class="sub">ENCONTRA · COMPARA · POUPA</div></div><span class="badge">MODO INICIAL</span></div>
+ <div class="search" style="max-width:900px;margin-left:auto;margin-right:auto">
+  <input id="query" placeholder="O que procuras? Ex.: fones Bluetooth" aria-label="Pesquisar produto">
+  <button class="btn" id="searchBtn">Pesquisar</button>
+ </div>
+</header>
+<nav id="nav">
+ <button class="active" data-page="home">Início</button><button data-page="cheap">★ O MAIS BARATO</button><button data-page="compare">Comparar</button><button data-page="currency">Moedas</button><button data-page="about">Sobre</button>
+</nav>
+<main class="wrap">
+<section class="page active" id="home">
+ <div class="hero"><div class="tiny" style="font-weight:800;letter-spacing:1px">COMPRAS MAIS INTELIGENTES</div><h1>Encontra preços baixos pelo mundo.</h1><p>Pesquisa lojas, abre resultados originais e compara preços que introduzires.</p></div>
+ <div class="grid">
+  <div class="card"><div class="muted tiny">Produtos verificados</div><div class="stat" id="countProducts">0</div><div class="tiny muted">Adicionados por ti</div></div>
+  <div class="card"><div class="muted tiny">Moeda selecionada</div><div class="stat" id="homeCurrency">AOA</div><div class="tiny muted">Pode ser alterada</div></div>
+ </div>
+ <h2>Explorar categorias</h2>
+ <div class="grid">
+  <button class="category" data-q="telemóvel smartphone">📱 Telemóveis</button><button class="category" data-q="computador portátil">💻 Computadores</button><button class="category" data-q="auscultadores bluetooth">🎧 Eletrónica</button><button class="category" data-q="eletrodomésticos casa">🏠 Casa</button>
+ </div>
+ <h2>Pesquisar em lojas online</h2>
+ <div class="panel"><p class="muted tiny">Escreve um produto e abre a pesquisa nas lojas. A disponibilidade e os preços são confirmados no site de cada vendedor.</p><div id="storeResults" class="storelinks"><span class="muted tiny">Faz uma pesquisa para gerar links.</span></div></div>
+ <div class="notice">Importante: esta primeira versão não recolhe automaticamente preços de todas as lojas. Não inventa ofertas. Os links abrem pesquisas nas plataformas; preços e stock devem ser confirmados na loja.</div>
+</section>
+<section class="page" id="cheap">
+ <h1>★ O MAIS BARATO</h1><p class="muted">Produtos que adicionares manualmente, ordenados pelo menor preço na moeda original.</p>
+ <div class="panel">
+  <h2 style="margin-top:0">Adicionar uma oferta</h2>
+  <form id="productForm">
+   <label class="tiny muted">Nome do produto</label><input class="field" id="pname" required placeholder="Ex.: Auscultadores Bluetooth">
+   <div class="grid" style="margin-top:9px">
+    <div><label class="tiny muted">Preço</label><input class="field" id="pprice" type="number" min="0" step="0.01" required placeholder="0.00"></div>
+    <div><label class="tiny muted">Moeda</label><select class="field" id="pcurrency"><option>AOA</option><option>USD</option><option>EUR</option><option>BRL</option><option>GBP</option><option>CNY</option></select></div>
+   </div>
+   <div style="margin-top:9px"><label class="tiny muted">Loja</label><input class="field" id="pstore" required placeholder="Nome da loja"></div>
+   <div style="margin-top:9px"><label class="tiny muted">Link original do produto</label><input class="field" id="plink" type="url" required placeholder="https://..."></div>
+   <div style="margin-top:9px"><label class="tiny muted">País (opcional)</label><input class="field" id="pcountry" placeholder="Ex.: China"></div>
+   <button class="btn green" style="width:100%;margin-top:12px">Guardar oferta</button>
+  </form>
+ </div>
+ <div class="between"><h2>Ofertas guardadas</h2><button class="btn ghost tiny" id="clearProducts">Limpar</button></div>
+ <div id="productsList"></div>
+</section>
+<section class="page" id="compare">
+ <h1>Comparar preços</h1><p class="muted">Compara ofertas que guardaste. Confirma que são exatamente o mesmo modelo e condição.</p>
+ <div class="panel"><div class="tiny muted">Ordenar ofertas por</div><select class="field" id="compareCurrency" style="margin-top:7px"><option value="original">Preço original (moedas diferentes não são comparáveis)</option><option value="AOA">Converter para AOA</option><option value="USD">Converter para USD</option><option value="EUR">Converter para EUR</option><option value="BRL">Converter para BRL</option><option value="GBP">Converter para GBP</option><option value="CNY">Converter para CNY</option></select><button class="btn" id="refreshRates" style="width:100%;margin-top:9px">Atualizar taxas de câmbio</button><p class="tiny muted" id="rateStatus">Taxas ainda não carregadas.</p></div>
+ <div id="comparison"></div>
+</section>
+<section class="page" id="currency">
+ <h1>Moedas</h1><p class="muted">Escolhe a moeda que preferes usar nas comparações.</p>
+ <div class="panel"><label class="tiny muted">Moeda preferida</label><select class="field" id="preferredCurrency" style="margin-top:7px"><option value="AOA">AOA — Kwanza angolano</option><option value="USD">USD — Dólar americano</option><option value="EUR">EUR — Euro</option><option value="BRL">BRL — Real brasileiro</option><option value="GBP">GBP — Libra esterlina</option><option value="CNY">CNY — Yuan chinês</option></select><button class="btn" id="saveCurrency" style="width:100%;margin-top:10px">Guardar preferência</button></div>
+ <div class="notice">As taxas são indicativas e dependem de um serviço externo. Bancos, cartões, taxas de conversão e comissões podem aplicar valores diferentes. O custo de envio e impostos de importação não estão incluídos automaticamente.</div>
+</section>
+<section class="page" id="about">
+ <h1>Sobre o PriceFinder AI</h1><p>Uma ferramenta para descobrir lojas, comparar ofertas e ajudar a poupar.</p>
+ <div class="panel"><h2 style="margin-top:0">Estado desta versão</h2><p>✓ Interface adaptada a telemóveis</p><p>✓ Pesquisa que cria links para lojas</p><p>✓ Registo local de ofertas</p><p>✓ Comparação e conversão cambial por taxa pública</p><p>○ Integrações oficiais de catálogos/API por configurar</p><p>○ Verificação automática de reputação por configurar</p><p>○ Histórico automático de preços por configurar</p></div>
+ <div class="notice">A pesquisa externa usa páginas de pesquisa das plataformas. A integração de catálogos exige autorização, chaves API e um servidor seguro. Nunca coloques chaves secretas diretamente nesta aplicação.</div>
+</section>
+</main>
+<footer>PriceFinder AI · Versão inicial · Confirma sempre o vendedor, o preço final e as condições de entrega.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const stores=[
+ {name:"AliExpress",url:q=>"https://www.aliexpress.com/w/wholesale-"+encodeURIComponent(q.replace(/ /g,"-"))+".html"},
+ {name:"Temu",url:q=>"https://www.temu.com/search_result.html?search_key="+encodeURIComponent(q)},
+ {name:"Amazon",url:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)},
+ {name:"eBay",url:q=>"https://www.ebay.com/sch/i.html?_nkw="+encodeURIComponent(q)},
+ {name:"Google Shopping",url:q=>"https://www.google.com/search?tbm=shop&q="+encodeURIComponent(q)}
+];
+let products=[];let rates={};let rateDate="";
+try{products=JSON.parse(localStorage.getItem("pf_products")||"[]")}catch(e){products=[]}
+let preferred=localStorage.getItem("pf_currency")||"AOA";
+$("preferredCurrency").value=preferred;$("homeCurrency").textContent=preferred;$("pcurrency").value=preferred;
+function page(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="cheap")renderProducts();if(p==="compare")renderComparison()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+function doSearch(q){q=q.trim();if(!q){alert("Escreve o nome de um produto.");return}const box=$("storeResults");box.innerHTML="";stores.forEach(s=>{const a=document.createElement("a");a.href=s.url(q);a.target="_blank";a.rel="noopener noreferrer";a.textContent="Pesquisar na "+s.name+" ↗";box.appendChild(a)});page("home")}
+$("searchBtn").addEventListener("click",()=>doSearch($("query").value));
+$("query").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch(e.target.value)});
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{$("query").value=b.dataset.q;doSearch(b.dataset.q)}));
+function save(){localStorage.setItem("pf_products",JSON.stringify(products));$("countProducts").textContent=products.length}
+$("productForm").addEventListener("submit",e=>{e.preventDefault();const link=$("plink").value.trim();try{const u=new URL(link);if(!["http:","https:"].includes(u.protocol))throw 0}catch(_){alert("Introduz um link http ou https válido.");return}
+products.push({id:Date.now(),name:$("pname").value.trim(),price:Number($("pprice").value),currency:$("pcurrency").value,store:$("pstore").value.trim(),url:link,country:$("pcountry").value.trim(),date:new Date().toISOString()});save();e.target.reset();$("pcurrency").value=preferred;renderProducts();alert("Oferta guardada neste dispositivo.")});
+function fmt(n,c){try{return new Intl.NumberFormat("pt-PT",{style:"currency",currency:c}).format(n)}catch(e){return n.toFixed(2)+" "+c}}
+function renderProducts(){const box=$("productsList");box.innerHTML="";if(!products.length){box.innerHTML='<div class="panel muted">Ainda não guardaste ofertas. Adiciona uma oferta com o preço e o link original.</div>';return}
+products.slice().sort((a,b)=>a.currency===b.currency?a.price-b.price:a.currency.localeCompare(b.currency)).forEach(p=>{const d=document.createElement("div");d.className="panel";const row=document.createElement("div");row.className="product";const pic=document.createElement("div");pic.className="pic";pic.textContent="🛍️";const body=document.createElement("div");body.innerHTML=`<b></b><div class="price"></div><div class="tiny muted"></div><div class="storelinks"></div>`;body.querySelector("b").textContent=p.name;body.querySelector(".price").textContent=fmt(p.price,p.currency);body.querySelector(".tiny").textContent=p.store+(p.country?" · "+p.country:"")+" · Registado "+new Date(p.date).toLocaleDateString("pt-PT");const a=document.createElement("a");a.href=p.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Ver produto ↗";body.querySelector(".storelinks").append(a);const del=document.createElement("button");del.className="btn ghost tiny";del.textContent="Remover";del.style.marginTop="9px";del.onclick=()=>{products=products.filter(x=>x.id!==p.id);save();renderProducts();renderComparison()};body.append(del);row.append(pic,body);d.append(row);box.append(d)})}
+$("clearProducts").onclick=()=>{if(confirm("Apagar todas as ofertas guardadas neste dispositivo?")){products=[];save();renderProducts();renderComparison()}};
+$("saveCurrency").onclick=()=>{preferred=$("preferredCurrency").value;localStorage.setItem("pf_currency",preferred);$("homeCurrency").textContent=preferred;alert("Moeda preferida guardada.")};
+async function loadRates(){const base="USD";$("rateStatus").textContent="A obter taxas de câmbio…";try{const r=await fetch("https://open.er-api.com/v6/latest/"+base);if(!r.ok)throw Error("HTTP "+r.status);const data=await r.json();if(data.result!=="success")throw Error("Taxas indisponíveis");rates=data.rates;rateDate=data.time_last_update_utc||new Date().toISOString();$("rateStatus").textContent="Taxas de referência atualizadas: "+rateDate+" · Fonte: open.er-api.com";renderComparison()}catch(e){$("rateStatus").textContent="Não foi possível obter taxas. Verifica a ligação à Internet e tenta novamente."}}
+function convert(amount,from,to){if(from===to)return amount;if(!rates[from]||!rates[to])return null;return amount/rates[from]*rates[to]}
+$("refreshRates").onclick=loadRates;$("compareCurrency").onchange=renderComparison;
+function renderComparison(){const box=$("comparison");box.innerHTML="";if(!products.length){box.innerHTML='<div class="panel muted">Adiciona ofertas na secção O MAIS BARATO para comparar.</div>';return}
+const target=$("compareCurrency").value;let rows=products.map(p=>({p,value:target==="original"?p.price:convert(p.price,p.currency,target)}));if(target!=="original"&&!rates[target]){box.innerHTML='<div class="notice">Atualiza as taxas de câmbio para comparar ofertas em moedas diferentes.</div>';return}
+rows.sort((a,b)=>a.value===null?1:b.value===null?-1:a.value-b.value);
+const table=document.createElement("div");table.className="panel";const t=document.createElement("table");t.innerHTML="<thead><tr><th>Produto / loja</th><th>Preço</th></tr></thead>";const tb=document.createElement("tbody");rows.forEach(({p,value})=>{const tr=document.createElement("tr"),name=document.createElement("td"),price=document.createElement("td");name.textContent=p.name+" · "+p.store;price.textContent=value===null?"Taxa indisponível":fmt(value,target==="original"?p.currency:target);tr.append(name,price);tb.append(tr)});t.append(tb);table.append(t);box.append(table);if(target==="original")box.insertAdjacentHTML("beforeend",'<p class="tiny muted">Atenção: moedas diferentes não são comparáveis diretamente. Escolhe uma moeda de conversão.</p>');else box.insertAdjacentHTML("beforeend",'<p class="tiny muted">Valores convertidos com taxa de referência. Não incluem envio, impostos ou comissões.</p>')}
+$("countProducts").textContent=products.length;
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
